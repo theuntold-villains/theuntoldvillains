@@ -1,0 +1,6 @@
+# The site is a static Google Stitch export shipped as a zip archive.
+# There is no framework or package manager: the build extracts the archive
+# and publishes its single self-contained HTML page as the site's index.
+[build]
+  command = "rm -rf dist .stitch-export && python3 -m zipfile -e stitch_untold_villains_beyond_evil.zip .stitch-export && mkdir -p dist && cp .stitch-export/stitch_untold_villains_beyond_evil/the_untold_villains_interactive_dossier/code.html dist/index.html && rm -rf .stitch-export"
+  publish = "dist"
